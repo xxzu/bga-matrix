@@ -11,7 +11,7 @@ wheels/
 .vscode/
 
 # Data and Artifacts
-bga_model_train/
+bga_model_train/*
 debug_vis/
 runs/
 _stage1_vis/
@@ -19,3 +19,4 @@ _stage2_vis/
 _parsed_vis/
 _tiles_vis/
 *.pt
+
