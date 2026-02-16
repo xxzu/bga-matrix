@@ -1,0 +1,31 @@
+[project]
+name = "bga-image-binarray"
+version = "0.1.0"
+description = "BGA solder ball image to 0/1 matrix parser (YOLO detection + clustering)"
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+    "ultralytics>=8.0.0",
+    "fastapi>=0.100.0",
+    "uvicorn[standard]>=0.22.0",
+    "python-multipart>=0.0.6",
+    "numpy>=1.24.0",
+    "opencv-python-headless>=4.8.0",
+    "PyYAML>=6.0",
+    "Pillow>=10.0.0",
+    "scikit-learn>=1.3.0",
+    "loguru>=0.7.0",
+]
+[project.optional-dependencies]
+pdf = ["pypdf2>=3.0", "pdf2image>=1.16.0"]
+pose_hm = ["torch>=2.2.0"]
+
+[project.scripts]
+bga-parse = "bga_image_binarray.cli:main"
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/bga_image_binarray"]

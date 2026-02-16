@@ -1,0 +1,28 @@
+# 两阶段 YOLO 模型与推理参数
+# 路径相对于项目根，或使用绝对路径
+
+stage1_region:
+  # 焊点矩阵框检测模型（imgsz 640）
+  weights: "/home/mtwhxz/work/bga_image_binarray/bga_model_train/auto_detect_bga/data/hebing-0216/runs/detect/weights/bga_detection/bga_rectangle_v8/weights/best.pt"
+  imgsz: 1280
+  conf_thres: 0.8
+  iou_thres: 0.45
+  nms: true
+
+stage2_balls:
+  # 焊点坐标检测模型（imgsz 1280）
+  weights: "/home/mtwhxz/work/bga_image_binarray/bga_model_train/auto_detect_bga/data/hebing-0216/runs/detect/weights/bga_detection-final/bga_rectangle_v63/weights/best.pt"
+  imgsz: 1280
+  conf_thres: 0.1
+  iou_thres: 0.2
+  nms: true
+  # 切块策略：N×N 网格切块（默认 3×3 = 9 块，可改为 2×2=4 块或 4×4=16 块）
+  tile_grid: 3
+  # 重叠率：每个 tile 之间的重叠比例（0.0 ~ 0.5，默认 0.15 = 15%）
+  tile_overlap: 0.15
+  # tile 合并后全局 NMS 的 IoU 阈值（与推理的 iou_thres 分开）
+  # 推理 iou_thres=0.2：模型内部去冗余预测（可以激进）
+  # merge_nms_iou_thres=0.5：跨 tile 去重，只去掉真正重复的检测框（应宽松）
+  merge_nms_iou_thres: 0.5
+  # 区域内缩比例：stage1 检测框每边缩小的比例，避免边缘标注文字被误检
+  region_shrink_ratio: 0.02
